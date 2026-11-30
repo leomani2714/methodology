@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flowboard Pro – 12 project methodologies</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--surf:#fff;--ink:#17202e;--mute:#667085;--line:#d8dee9;--kb:#2f6fed;--sc:#12936b;--wf:#c77a0a;--acc:var(--kb);--warn:#d92d20;--on:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--surf:#18202f;--ink:#e8edf6;--mute:#93a0b5;--line:#2b3649;--kb:#6a9bff;--sc:#38c79a;--wf:#f0a53a;--warn:#ff7066;--on:#0f1520;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1520;--surf:#18202f;--ink:#e8edf6;--mute:#93a0b5;--line:#2b3649;--kb:#6a9bff;--sc:#38c79a;--wf:#f0a53a;--warn:#ff7066;--on:#0f1520;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 16px 48px}
+.top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+h1{font-size:1.6rem;font-weight:800;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;font-size:.7rem;background:var(--ink);color:var(--bg);padding:2px 8px;border-radius:99px;vertical-align:middle;margin-left:6px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:4px}
+.chip{flex:none;font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surf);color:var(--ink);cursor:pointer}
+.chip[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{background:var(--surf);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;color:var(--mute);font-size:.92rem}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);min-width:0}
+input[type=text]{flex:1 1 200px}
+.btn{font:inherit;font-weight:600;padding:9px 14px;border:0;border-radius:8px;background:var(--acc);color:var(--on);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+@media (max-width:760px){.two{grid-template-columns:1fr!important}}
+.col{background:color-mix(in srgb,var(--surf) 55%,var(--bg));border:1px solid var(--line);border-radius:12px;padding:10px;min-height:110px}
+.col h3{margin:2px 4px 10px;font-size:.95rem;display:flex;justify-content:space-between;gap:8px}
+.col h3 small{color:var(--mute);font-weight:400}.over{color:var(--warn)!important;font-weight:700!important}
+.H{--pc:var(--warn)}.M{--pc:var(--wf)}.L{--pc:var(--sc)}
+.card{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--pc,var(--line));border-radius:8px;padding:8px 9px;margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.card .t{flex:1;word-break:break-word}
+.pts{font-size:.76rem;background:var(--bg);border-radius:99px;padding:1px 8px;color:var(--mute);margin-left:6px;white-space:nowrap}.late{color:var(--warn);font-weight:700}
+.ic{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;width:30px;height:30px;cursor:pointer;font:inherit;flex:none}
+.ic:disabled{opacity:.3;cursor:default}
+.two{display:grid;grid-template-columns:1fr 3fr;gap:12px;align-items:start}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0;color:var(--mute)}.stats b{color:var(--ink)}
+.phases{display:grid;gap:10px;margin-top:8px}
+.ph{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:12px 14px;border-left:6px solid var(--line)}
+.ph.open{border-left-color:var(--wf)}.ph.done{border-left-color:var(--sc)}.ph.lock{opacity:.6}
+.ph h3{margin:0 0 4px;display:flex;justify-content:space-between;gap:8px;font-size:1rem}
+.ph label{display:flex;gap:8px;align-items:center;padding:3px 0 3px 8px;border-left:3px solid var(--pc,transparent);margin:3px 0}
+.ph .x{margin-left:auto}.ph .add{margin:8px 0 0}
+.tab{text-align:left;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);cursor:pointer;font:inherit}
+.tab b{display:block}.tab span{font-size:.82rem;color:var(--mute)}
+.msg{min-height:1.4em;color:var(--warn);font-size:.9rem}
+.empty{color:var(--mute);font-size:.88rem;padding:4px}
+textarea{width:100%;height:120px;font:12px monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><h1>Flowboard<em>PRO</em></h1>
+<div class="tools"><input type="search" id="q" placeholder="Search items" aria-label="Search items"><button class="btn ghost" data-a="bk">Backup</button></div></div>
+<div id="bkp" hidden><textarea id="bk" aria-label="Backup data"></textarea><div class="add"><button class="btn" data-a="cp">Copy</button><button class="btn ghost" data-a="ld">Load from text</button></div></div>
+<div class="chips" role="tablist" id="chips"></div>
+<div class="hint" id="hint"></div>
+<div class="msg" id="msg" role="status"></div>
+<div id="main"></div>
+</div>
+<script>
+const $=i=>document.getElementById(i),uid=()=>Math.random().toString(36).slice(2,8);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=a=>a.reduce((s,x)=>s+(x.p||0),0),ord={H:0,M:1,L:2},today=new Date().toISOString().slice(0,10);
+const say=t=>{$('msg').textContent=t||''};
+const B=(n,h,cols,o)=>({t:'b',n,h,cols,...o}),G=(n,h,ph,loop)=>({t:'g',n,h,ph,loop});
+const C={
+kanban:B('Kanban','Continuous flow. Pull work to the right and respect the WIP limit.',['To do','In progress','Done'],{wip:{1:3}}),
+scrum:B('Scrum','Timeboxed sprints. Pull stories from the backlog, then complete the sprint to log velocity.',['To do','Doing','Done'],{sprint:1,pts:1}),
+scrumban:B('Scrumban','Kanban flow with a ready queue and a review step.',['Backlog','Ready','In progress','Review','Done'],{wip:{2:3,3:2}}),
+lean:B('Lean Startup','Build, measure, learn. Keep experiments small.',['Ideas','Build','Measure','Learn'],{wip:{1:2}}),
+xp:B('Extreme Programming','Small releases, pair programming and test-first development.',['Stories','Pairing','Testing','Released'],{pts:1}),
+devops:B('DevOps','Plan-to-operate loop. Keep every change flowing to production.',['Plan','Code','Build & test','Release','Operate'],{wip:{1:4}}),
+waterfall:G('Waterfall','Strict sequence. A phase unlocks when the previous one is complete.',['Requirements','Design','Implementation','Testing','Deployment']),
+vmodel:G('V-Model','Every build phase is paired with a matching test phase.',['Requirements','System design','Architecture','Module design','Coding','Unit testing','Integration testing','Acceptance testing']),
+prince2:G('PRINCE2','Stage-gated governance with a clear closure.',['Starting up','Initiating','Controlling a stage','Managing delivery','Stage boundary','Closing']),
+rad:G('RAD','Rapid prototyping with heavy user involvement.',['Requirements planning','User design','Construction','Cutover']),
+spiral:G('Spiral','Risk-driven loops. Finish a cycle, then start the next.',['Planning','Risk analysis','Engineering','Evaluation'],1),
+dmaic:G('Six Sigma DMAIC','Data-driven improvement. Repeat the cycle to keep improving.',['Define','Measure','Analyze','Improve','Control'],1)};
+function seedK(k){const c=C[k],g=c.t==='g';return{n:1,vel:[],tasks:[
+{id:uid(),t:g?'Kick-off checklist':'Define scope',st:0,pr:'H',p:3,d:false},
+{id:uid(),t:g?'Review deliverables':'Prototype first feature',st:g?1:(c.sprint?-1:0),pr:'M',p:5,d:false}]}}
+let S;try{S=JSON.parse(localStorage.getItem('fbpro'))}catch(e){}
+if(!S||!S.d)S={m:'ov',d:{}};
+const fix=()=>Object.keys(C).forEach(k=>{if(!S.d[k])S.d[k]=seedK(k)});fix();
+const vis=a=>{const q=$('q').value.toLowerCase();return a.filter(x=>x.t.toLowerCase().includes(q))};
+function prog(k){const c=C[k],T=S.d[k].tasks,dn=c.t==='g'?T.filter(x=>x.d).length:T.filter(x=>x.st===c.cols.length-1).length;return{dn,n:T.length,pc:T.length?Math.round(dn/T.length*100):0}}
+const meta=(x,c)=>(c.pts&&x.p?`<span class="pts">${x.p} pts</span>`:'')+(x.due?`<span class="pts ${x.due<today?'late':''}">${x.due.slice(5)}</span>`:'');
+function form(pts,ph){const s=ph===undefined?'':ph;return `<div class="add"><input type="text" id="nt${s}" placeholder="${ph===undefined?'New item':'Add task'}" aria-label="New item" maxlength="80">${pts?`<select id="np" aria-label="Story points">${[1,2,3,5,8,13].map(n=>`<option>${n}</option>`).join('')}</select>`:''}<select id="npr${s}" aria-label="Priority"><option value="H">High</option><option value="M" selected>Medium</option><option value="L">Low</option></select><input type="date" id="nd${s}" aria-label="Due date"><button class="btn" data-a="add"${ph===undefined?'':` data-ph="${ph}"`}>Add</button></div>`}
+const card=(x,i,c)=>`<div class="card ${x.pr}"><span class="t">${esc(x.t)}${meta(x,c)}</span>`+(i<0?`<button class="ic" data-a="mv" data-id="${x.id}" data-d="1" aria-label="Add to sprint">→</button>`:`<button class="ic" data-a="mv" data-id="${x.id}" data-d="-1" aria-label="Move back" ${i===0&&!c.sprint?'disabled':''}>‹</button><button class="ic" data-a="mv" data-id="${x.id}" data-d="1" aria-label="Move forward" ${i===c.cols.length-1?'disabled':''}>›</button>`)+`<button class="ic" data-a="del" data-id="${x.id}" aria-label="Delete">✕</button></div>`;
+function vBoard(k){const c=C[k],D=S.d[k],T=vis(D.tasks).sort((a,b)=>ord[a.pr]-ord[b.pr]);
+ const col=(n,i)=>{const it=T.filter(x=>x.st===i),w=c.wip&&c.wip[i],all=D.tasks.filter(x=>x.st===i).length;
+  return `<section class="col"><h3>${n}<small class="${w&&all>=w?'over':''}">${w?all+'/'+w+' WIP':it.length}</small></h3>${it.map(x=>card(x,i,c)).join('')||'<div class="empty">Empty</div>'}</section>`};
+ const cols=`<div class="cols">${c.cols.map(col).join('')}</div>`;
+ if(!c.sprint)return form(c.pts)+cols;
+ const sp=D.tasks.filter(x=>x.st>=0),tot=sum(sp),dn=sum(sp.filter(x=>x.st===c.cols.length-1)),pc=tot?Math.round(dn/tot*100):0,bl=T.filter(x=>x.st<0);
+ const avg=D.vel.length?Math.round(D.vel.reduce((a,b)=>a+b,0)/D.vel.length):'–';
+ return form(1)+`<div class="two"><section class="col"><h3>Backlog<small>${bl.length}</small></h3>${bl.map(x=>card(x,-1,c)).join('')||'<div class="empty">Backlog is empty</div>'}</section><div><div class="stats"><span>Sprint <b>${D.n}</b></span><span>Committed <b>${tot}</b> pts</span><span>Done <b>${dn}</b> pts</span><span>Avg velocity <b>${avg}</b></span></div><div class="bar"><i style="width:${pc}%"></i></div>${cols}<div class="add"><button class="btn" data-a="end" ${sp.length?'':'disabled'}>Complete sprint</button></div></div></div>`}
+function vGate(k){const c=C[k],D=S.d[k],P=c.ph,ps=i=>{const t=D.tasks.filter(x=>x.st===i);return{t,done:t.length>0&&t.every(x=>x.d)}};
+ const all=P.every((_,i)=>ps(i).done),pr=prog(k);
+ let h=`<div class="stats"><span>${c.loop?'Iteration <b>'+D.n+'</b>':'Overall'}</span><span><b>${pr.pc}%</b> done</span></div><div class="bar"><i style="width:${pr.pc}%"></i></div>`;
+ if(all)h+=c.loop?`<div class="add"><button class="btn" data-a="next">Start iteration ${D.n+1}</button></div>`:`<div class="hint">Project complete. Every phase is signed off.</div>`;
+ return h+'<div class="phases">'+P.map((p,i)=>{const {t,done}=ps(i),open=i===0||ps(i-1).done,tv=vis(t).sort((a,b)=>ord[a.pr]-ord[b.pr]);
+  return `<section class="ph ${done?'done':open?'open':'lock'}"><h3><span>${i+1}. ${p}</span><small>${done?'Complete':open?'In progress':'Locked'}</small></h3>`+
+  (tv.map(x=>`<label class="${x.pr}"><input type="checkbox" data-a="chk" data-id="${x.id}" ${x.d?'checked':''} ${open?'':'disabled'}><span>${esc(x.t)}</span>${meta(x,c)}<button class="ic x" data-a="del" data-id="${x.id}" aria-label="Delete task">✕</button></label>`).join('')||'<div class="empty">No tasks</div>')+form(0,i)+`</section>`}).join('')+'</div>'}
+function vOv(){let T=0,D=0;const cards=Object.keys(C).map(k=>{const p=prog(k);T+=p.n;D+=p.dn;return `<button class="tab" data-a="open" data-m="${k}"><b>${C[k].n}</b><span>${C[k].h}</span><div class="bar"><i style="width:${p.pc}%"></i></div><span>${p.dn} of ${p.n} done</span></button>`}).join('');
+ return `<div class="stats"><span>Methodologies <b>${Object.keys(C).length}</b></span><span>Items <b>${T}</b></span><span>Completed <b>${D}</b></span></div><div class="cols">${cards}</div>`}
+function render(){
+ $('chips').innerHTML=['ov',...Object.keys(C)].map(k=>`<button class="chip" role="tab" data-a="open" data-m="${k}" aria-selected="${S.m===k}">${k==='ov'?'Overview':C[k].n}</button>`).join('');
+ const c=C[S.m],g=c&&c.t==='g';
+ document.documentElement.style.setProperty('--acc',!c?'var(--ink)':g?'var(--wf)':'var(--kb)');
+ $('hint').textContent=c?c.h:'Choose from 12 methodologies. Each keeps its own board, and everything saves in this browser.';
+ $('main').innerHTML=!c?vOv():g?vGate(S.m):vBoard(S.m);
+ try{localStorage.setItem('fbpro',JSON.stringify(S))}catch(e){}}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.tagName==='INPUT')return;
+ const a=b.dataset.a,id=b.dataset.id,D=S.d[S.m],c=C[S.m];say('');
+ if(a==='open')S.m=b.dataset.m;
+ else if(a==='add'){const ph=b.dataset.ph,s=ph===undefined?'':ph,t=$('nt'+s).value.trim();if(!t){say('Enter a title first.');return}
+  D.tasks.push({id:uid(),t,pr:$('npr'+s).value,due:$('nd'+s).value,p:$('np')?+$('np').value:0,st:ph!==undefined?+ph:(c.sprint?-1:0),d:false})}
+ else if(a==='del')D.tasks=D.tasks.filter(x=>x.id!==id);
+ else if(a==='mv'){const x=D.tasks.find(y=>y.id===id),n=x.st+ +b.dataset.d,w=c.wip&&c.wip[n];
+  if(w&&D.tasks.filter(y=>y.st===n).length>=w){say('WIP limit of '+w+' reached for '+c.cols[n]+'. Finish something first.');return}x.st=n}
+ else if(a==='end'){const last=c.cols.length-1;D.vel.push(sum(D.tasks.filter(x=>x.st===last)));D.tasks=D.tasks.filter(x=>x.st!==last);D.tasks.forEach(x=>x.st=-1);D.n++;say('Sprint completed. Unfinished stories are back in the backlog.')}
+ else if(a==='next'){D.tasks.forEach(x=>x.d=false);D.n++}
+ else if(a==='bk'){$('bkp').hidden=!$('bkp').hidden;$('bk').value=JSON.stringify(S);return}
+ else if(a==='cp'){$('bk').select();try{navigator.clipboard.writeText($('bk').value);say('Copied to clipboard.')}catch(err){say('Text selected. Copy it manually.')}return}
+ else if(a==='ld'){try{const j=JSON.parse($('bk').value);if(!j.d)throw 0;S=j;fix();say('Backup loaded.')}catch(err){say('That text is not a valid backup.');return}}
+ render()});
+document.addEventListener('change',e=>{const c=e.target;if(c.dataset.a==='chk'){S.d[S.m].tasks.find(x=>x.id===c.dataset.id).d=c.checked;render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[type=text]')){const b=e.target.parentElement.querySelector('[data-a=add]');if(b)b.click()}});
+$('q').addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
