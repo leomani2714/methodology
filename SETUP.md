@@ -7,6 +7,9 @@ Flowboard saves all projects, tasks, methodology boards, and progress to one sha
 1. In `supabase-config.js`, set the Supabase **Project URL** and **publishable/anon key**. The project URL is the Supabase API URL, not the local app URL.
 2. In Supabase **Authentication → Sign In / Providers → Email**, enable email/password. In **Authentication → Settings**, turn off **Allow new users to sign up**. Under **Authentication → Users**, create each team member with their email and a unique password, and confirm the account if email confirmation is enabled. Share credentials securely.
 3. In Supabase **SQL Editor**, run `supabase-setup.sql`. This replaces the earlier anonymous-access policies and restricts reads/writes to authenticated users. Run this migration before sharing the updated app.
+   - The migration creates `workspace_members` for admin, manager, member and viewer roles.
+   - Promote an existing user to `admin` by updating their `workspace_members` row in the Supabase SQL Editor or Table Editor. New sign-ins start as `member`.
+   - Keep at least one admin and use the Organization page to add business units, teams and people.
 4. In **Database → Publications**, enable `workspace_state` in the `supabase_realtime` publication for live updates.
 5. Deploy the static site to Vercel:
    - Create a GitHub repository named `flowboard` and upload the app files, including `index.html`, `script.js`, `style.css`, `supabase-config.js`, and `vercel.json`.

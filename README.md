@@ -1,6 +1,7 @@
 # Flowboard Pro
 
 A static project planning workspace with multiple delivery methods, task tracking, backups, and shared storage through Supabase.
+For large teams, it now includes business units, teams, reporting information, role-aware workspace controls, project ownership and cross-project capacity planning.
 
 ## Project map
 
